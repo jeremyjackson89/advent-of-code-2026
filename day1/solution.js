@@ -1,4 +1,4 @@
-import { parseToLines } from '../utils.js'
+import { parseToLines } from "../utils.js";
 
 const useTest = process.argv[2] && process.argv[2] == "test";
 const idList = parseToLines(process.cwd() + `/day1/${ useTest ? "test" : "input" }.txt`);
@@ -18,5 +18,7 @@ function part2() {
 	return Number(sortedIds[0][0]) * Number(sortedIds[1][0]) * Number(sortedIds[2][0]);
 }
 
-console.log(`part1 solution: ${ part1() }`);
-console.log(`part2 solution: ${ part2() }`);
+const startPart1 = performance.now()
+console.log(`part1 solution: ${ part1() } (${ performance.now() - startPart1 }ms)`);
+const startPart2 = performance.now()
+console.log(`part2 solution: ${ part2() } (${ performance.now() - startPart2 }ms)`);
